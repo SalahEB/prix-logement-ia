@@ -10,7 +10,7 @@ label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-
 label.case { flex-direction: row; align-items: center; gap: 10px; }
 input, select { font: inherit; padding: 9px 10px; border: 1.5px solid #C9D2DC; border-radius: 8px; }
 input:invalid.touche { border-color: var(--rouge); }
-small { font-weight: 400; color: #6B7488; }
+small { font-weight: 400; color: #6b749698; }
 details { margin-top: 18px; }
 button { margin-top: 20px; font: inherit; font-weight: 700; color: #fff; background: var(--vert);
          border: none; border-radius: 10px; padding: 12px 22px; cursor: pointer; }
