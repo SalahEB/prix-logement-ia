@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estimation du prix d'un logement</title>
+  <title>Habitat IA · Estimation du prix d'un logement</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
+    <p class="signature">HABITAT IA · TP2 CLOUD</p>
     <h1>Estimation du prix d'un logement</h1>
     <p>Modèle d'apprentissage automatique entraîné sur les ventes réelles du comté de King
        (Seattle, États-Unis, mai 2014 à mai 2015). Le prix est donné en dollars américains.</p>
@@ -17,6 +18,7 @@
 
   <main>
     <form id="formulaire" novalidate>
+      <h2>Décrivez votre logement</h2>
       <div class="grille">
         <label>Surface habitable (m²)
           <input type="number" name="surface_m2" min="20" max="1300" step="0.1" value="150" required>
@@ -36,11 +38,11 @@
         </label>
         <label>Âge du bâtiment (années)
           <input type="number" name="age_ans" min="0" max="120" step="1" value="30" required>
-          <small>Entier entre 0 et 120</small>
+          <small>Âge au moment de la vente, entre 0 et 120 ans</small>
         </label>
         <label>Distance au centre-ville (km)
           <input type="number" name="distance_centre_km" min="0" max="80" step="0.1" value="12" required>
-          <small>À vol d'oiseau, entre 0 et 80 km</small>
+          <small>À vol d'oiseau du centre de Seattle, entre 0 et 80 km</small>
         </label>
         <label>État général
           <select name="etat">
@@ -71,13 +73,13 @@
       <button type="submit" id="bouton">Estimer le prix</button>
     </form>
 
-    <section id="resultat" hidden>
+    <section id="resultat" aria-live="polite" hidden>
       <p class="etiquette">Prix estimé</p>
       <p class="prix" id="prix"></p>
       <p class="detail" id="detail"></p>
     </section>
 
-    <section id="erreur" hidden></section>
+    <section id="erreur" role="alert" hidden></section>
   </main>
 
   <footer>Données : « House Sales in King County, USA », licence CC0. Estimation indicative.</footer>

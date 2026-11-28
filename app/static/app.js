@@ -60,6 +60,7 @@ function lireFormulaire() {
 formulaire.addEventListener("submit", async (evenement) => {
   evenement.preventDefault();
   zoneErreur.hidden = true;
+  zoneResultat.hidden = true;
   const lecture = lireFormulaire();
   if (lecture.erreurs) return afficherErreur("Corrigez les champs suivants :\n" + lecture.erreurs.join("\n"));
 
@@ -67,6 +68,7 @@ formulaire.addEventListener("submit", async (evenement) => {
   if (lecture.cle) entetes["X-API-Key"] = lecture.cle;
 
   bouton.disabled = true;
+  bouton.textContent = "Estimation en cours…";
   try {
     const reponse = await fetch("/predict", { method: "POST", headers: entetes, body: JSON.stringify(lecture.donnees) });
     const corps = await reponse.json();
@@ -85,5 +87,6 @@ formulaire.addEventListener("submit", async (evenement) => {
     afficherErreur("Impossible de joindre l'API : " + e.message);
   } finally {
     bouton.disabled = false;
+    bouton.textContent = "Estimer le prix";
   }
 });

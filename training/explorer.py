@@ -3,8 +3,9 @@ Exploration rapide du jeu de données, AVANT l'entraînement.
 Utilisation (depuis la racine du projet) : python training/explorer.py
 """
 import pandas as pd
+from pathlib import Path
 
-df = pd.read_csv("C:\\Users\\HP\\Documents\\cours_sem9\\cloud domputing\\TP2\\prix-logement-ia\\data\\kc_house_data.csv")
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "kc_house_data.csv")
 
 print("Dimensions (lignes, colonnes) :", df.shape)
 print("\nColonnes et types :")

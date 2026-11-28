@@ -115,8 +115,9 @@ def evaluer(modele, X_test, y_test) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description="Entraîne le modèle de prix des logements.")
-    parser.add_argument("--data", default="C:\\Users\\HP\\Documents\\cours_sem9\\cloud domputing\\TP2\\prix-logement-ia\\data\\kc_house_data.csv")
-    parser.add_argument("--out", default="model")
+    racine = Path(__file__).resolve().parents[1]
+    parser.add_argument("--data", type=Path, default=racine / "data" / "kc_house_data.csv")
+    parser.add_argument("--out", type=Path, default=racine / "model")
     args = parser.parse_args()
 
     donnees = charger_et_preparer(Path(args.data))

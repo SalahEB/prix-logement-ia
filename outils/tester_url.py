@@ -7,6 +7,7 @@ Utilisation :
     python outils/tester_url.py https://<votre-url-cloud>
 """
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
@@ -30,8 +31,11 @@ CAS = [
 
 def appeler(methode, chemin, corps=None):
     donnees = json.dumps(corps).encode() if corps is not None else None
+    entetes = {"Content-Type": "application/json"}
+    if os.getenv("API_KEY"):
+        entetes["X-API-Key"] = os.environ["API_KEY"]
     requete = urllib.request.Request(BASE + chemin, data=donnees, method=methode,
-                                     headers={"Content-Type": "application/json"})
+                                     headers=entetes)
     try:
         with urllib.request.urlopen(requete, timeout=60) as r:
             return r.status, json.loads(r.read())
@@ -41,14 +45,21 @@ def appeler(methode, chemin, corps=None):
 
 statut, sante = appeler("GET", "/health")
 print(f"GET /health      -> {statut} {sante}")
+sante_ok = statut == 200 and sante.get("modele_charge") is True
 statut, info = appeler("GET", "/model-info")
 print(f"GET /model-info  -> {statut} version={info.get('version')} sha256={str(info.get('sha256_fichier_charge'))[:16]}...")
+info_ok = statut == 200 and info.get("integrite_ok") is True
 
 reussis = 0
 for nom, corps, attendu in CAS:
     statut, rep = appeler("POST", "/predict", corps)
     ok = statut == attendu
     reussis += ok
-    detail = f"{rep['prix_estime_usd']:,.0f} USD" if statut == 200 else rep.get("detail", [{}])[0].get("msg", rep)
+    detail = rep.get("detail", rep)
+    if statut == 200 and "prix_estime_usd" in rep:
+        detail = f"{rep['prix_estime_usd']:,.0f} USD"
+    elif isinstance(detail, list):
+        detail = "; ".join(str(e.get("msg", e)) for e in detail)
     print(f"[{'OK ' if ok else 'ÉCHEC'}] {nom:42s} -> {statut} (attendu {attendu}) {detail}")
 print(f"\n{reussis}/{len(CAS)} cas conformes")
+sys.exit(0 if reussis == len(CAS) and sante_ok and info_ok else 1)
